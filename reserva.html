@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha reserva · Navalha Barbearia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E2621">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/navalha.css?v=5">
+</head>
+<body>
+<main class="layout manage">
+  <header class="manage-h">
+    <a href="index.html" aria-label="Navalha Barbearia, início"><img src="assets/logo.svg" alt="Navalha Barbearia" width="40" height="40"></a>
+    <a href="index.html">Nova reserva</a>
+  </header>
+
+  <!-- buscar pelo código -->
+  <section id="busca" hidden>
+    <h1>Minha reserva</h1>
+    <p class="lead">Digite o código que enviamos na confirmação.</p>
+    <form id="formBusca" class="form" novalidate>
+      <div class="field">
+        <input type="text" id="codigo" placeholder=" " autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+        <label for="codigo">Código da reserva</label>
+      </div>
+      <p class="err" id="errBusca" role="alert"></p>
+      <button class="btn solid wide" type="submit">Buscar</button>
+    </form>
+  </section>
+
+  <!-- reserva -->
+  <section id="detalhe" hidden>
+    <span class="status ok" id="status">Confirmada</span>
+    <h1 id="titulo">Seu horário</h1>
+    <p class="lead" id="sub"></p>
+
+    <div class="ticket stone">
+      <dl class="ticket-dl">
+        <div><dt>Serviço</dt><dd id="rServ"></dd></div>
+        <div><dt>Barbeiro</dt><dd id="rBarb"></dd></div>
+        <div class="full"><dt>Quando</dt><dd id="rQuando"></dd></div>
+        <div><dt>Duração</dt><dd id="rDur"></dd></div>
+        <div><dt>Valor</dt><dd id="rValor"></dd></div>
+      </dl>
+      <div class="ticket-cut" aria-hidden="true"></div>
+      <a class="ticket-addr" id="rMaps" target="_blank" rel="noopener">
+        <span><b>Navalha Barbearia</b><span id="rEnd"></span></span>
+        <i>Como chegar ↗</i>
+      </a>
+      <p class="ticket-code">Código <b id="rCod"></b></p>
+    </div>
+
+    <div class="actions" id="acoes">
+      <button type="button" class="btn solid wide" id="btnRemarcar">Remarcar</button>
+      <button type="button" class="btn ghost wide" id="btnCancelar">Cancelar reserva</button>
+    </div>
+    <p class="err" id="errAcao" role="alert"></p>
+
+    <div class="confirm-box" id="boxCancelar" hidden>
+      <p>Cancelar este horário? Ele fica livre para outra pessoa.</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="nao">Manter</button>
+        <button type="button" class="btn solid" id="sim">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet" hidden>
+      <h2>Escolha o novo horário</h2>
+      <div id="picker"></div>
+      <p class="err" id="errRemarcar" role="alert"></p>
+      <button type="button" class="btn solid wide" id="btnSalvar" disabled style="margin-top:18px">Confirmar novo horário</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Navalha Barbearia</b></p>
+    <p id="fEnd"></p>
+  </footer>
+</main>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.6 1.4 2 3 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.8 1.6-.6.4-1.6.6-3.3-.2-2-.9-3.4-2.9-3.9-3.7-.5-.8-.7-1.8-.5-2.5.1-.6.3-.9.6-1.2Z" class="fill"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/api.js?v=3"></script>
+<script src="js/picker.js?v=4"></script>
+<script src="js/reserva.js?v=3"></script>
+</body>
+</html>

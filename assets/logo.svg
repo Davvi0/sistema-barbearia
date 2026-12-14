@@ -1,0 +1,8 @@
+<!-- ESPAÇO DO LOGO: substitua este arquivo pelo logo oficial da Navalha (mesmo nome: logo.svg, ou troque o caminho no HTML). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <circle cx="48" cy="48" r="46.5" stroke="#8FA394" stroke-opacity=".45" stroke-dasharray="2 4"/>
+  <g stroke="#ECEAE4" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M36 32h24l10 12-22 24-22-24 10-12Z"/>
+    <path d="M26 44h44M36 32l12 36M60 32 48 68M43 44l5-12 5 12"/>
+  </g>
+</svg>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navalha Barbearia · A arte de lapidar a sua melhor versão</title>
+<meta name="description" content="Navalha Barbearia, em São Paulo - SP. Corte, barba e acabamento com hora marcada. Inauguração em 1º de dezembro. Reserve seu horário online.">
+<meta name="theme-color" content="#1E2621">
+<meta property="og:title" content="Navalha Barbearia">
+<meta property="og:description" content="A arte de lapidar a sua melhor versão. Reserve seu horário.">
+<meta property="og:type" content="website">
+<script>
+  try { if (!sessionStorage.getItem("navalha_intro")) document.documentElement.classList.add("intro"); } catch (e) {}
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/navalha.css?v=5">
+<link rel="stylesheet" href="css/landing.css?v=24">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"Navalha Barbearia","slogan":"A arte de lapidar a sua melhor versão",
+ "address":{"@type":"PostalAddress","streetAddress":"Rua Exemplo, 100","addressLocality":"São Paulo","addressRegion":"MG","addressCountry":"BR"},
+ "sameAs":["#"]}
+</script>
+</head>
+<body class="landing">
+<a class="skip" href="#reservar">Ir para a reserva</a>
+
+<!-- ===================== ABERTURA ===================== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-painel">
+    <div class="ld-num" id="ldNum"></div>
+    <div class="ld-linha"><i id="ldBar"></i></div>
+  </div>
+</div>
+
+<!-- ===================== NAVEGAÇÃO ===================== -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#topo" aria-label="Navalha Barbearia, início">
+    <svg class="nav-gem" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <circle cx="48" cy="48" r="46.5" stroke="var(--sage)" stroke-opacity=".5" stroke-dasharray="2 4"/>
+      <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M36 32h24l10 12-22 24-22-24 10-12Z"/><path d="M26 44h44M36 32l12 36M60 32 48 68M43 44l5-12 5 12"/></g>
+    </svg>
+    <span>Navalha</span>
+  </a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#casa">A casa</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#inauguracao">Inauguração</a>
+    <a href="#visite">Visite</a>
+  </nav>
+  <a class="btn solid sm" href="#reservar" data-go-reservar>Reservar</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu">
+    <i></i><i></i>
+  </button>
+  <span class="nav-prog" aria-hidden="true"></span>
+</header>
+
+<!-- ===================== MENU ===================== -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mnav-in">
+    <nav class="mnav-links" aria-label="Seções">
+      <a href="#topo"><small>01</small><span>Início</span></a>
+      <a href="#casa"><small>02</small><span>A casa</span></a>
+      <a href="#servicos"><small>03</small><span>Serviços</span></a>
+      <a href="#equipe"><small>04</small><span>Equipe</span></a>
+      <a href="#visite"><small>05</small><span>Visite</span></a>
+      <a href="reserva.html"><small>06</small><span>Minha reserva</span></a>
+    </nav>
+    <div class="mnav-foot">
+      <a class="btn solid" href="#reservar" data-go-reservar>Reservar horário</a>
+      <div class="mnav-info">
+        <p class="mnav-k">Endereço</p>
+        <p id="mEnd"></p>
+        <p class="mnav-k">Contato</p>
+        <p><a id="mWa" target="_blank" rel="noopener">WhatsApp</a> · <a id="mIg" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero stone" id="topo">
+    <canvas class="hero-bg" id="heroBg" aria-hidden="true"></canvas>
+    <div class="hero-photo" id="heroFoto" aria-hidden="true"></div>
+    <div class="hero-in">
+      <!-- LOGO: troque assets/logo.svg pelo arquivo oficial -->
+      <img class="logo" src="assets/logo.svg" alt="Navalha Barbearia" width="96" height="96">
+      <h1 class="wordmark" aria-label="Navalha Barbearia">
+        <span class="wm" aria-hidden="true"><i style="--i:0">N</i><i style="--i:1">a</i><i style="--i:2">v</i><i style="--i:3">a</i><i style="--i:4">l</i><i style="--i:5">h</i><i style="--i:6">a</i></span>
+        <small aria-hidden="true">Barbearia</small>
+      </h1>
+      <p class="slogan"><span class="ln"><span>A arte de lapidar</span></span><span class="ln"><span>a sua melhor versão.</span></span></p>
+      <div class="hero-ctas">
+        <a class="btn solid" href="#reservar" data-go-reservar>Reservar horário</a>
+        <a class="btn ghost" href="#casa">Conheça a casa</a>
+      </div>
+    </div>
+
+    <div class="opening" id="opening">
+      <div class="opening-txt">
+        <p class="opening-k">Inauguração</p>
+        <p class="opening-d">Sexta · 1º de dezembro · 18h30</p>
+      </div>
+      <div class="count" id="count" aria-label="Contagem para a inauguração">
+        <span><b data-c="d">00</b>dias</span>
+        <span><b data-c="h">00</b>horas</span>
+        <span><b data-c="m">00</b>min</span>
+        <span><b data-c="s">00</b>seg</span>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#casa" aria-label="Rolar para baixo"><i></i></a>
+  </section>
+
+  <!-- ===================== A CASA ===================== -->
+  <section class="lapida" id="casa" aria-labelledby="casaT">
+    <canvas id="lapCanvas" aria-hidden="true"></canvas>
+    <div class="wrap lap-wrap">
+      <p class="eyebrow">A casa</p>
+      <h2 class="lap-h" id="casaT">Todo diamante<br>começa <em><span class="bruto" id="bruto">bruto</span>.</em></h2>
+      <ol class="lap-steps">
+        <li class="rv" style="--i:0"><span>01</span><strong>Precisão</strong><p>Cada linha pensada para o seu rosto e o seu estilo.</p></li>
+        <li class="rv" style="--i:1"><span>02</span><strong>Tempo</strong><p>Horário marcado, sem espera e sem pressa.</p></li>
+        <li class="rv" style="--i:2"><span>03</span><strong>Acabamento</strong><p>O detalhe final é o que diferencia o resultado.</p></li>
+      </ol>
+      <div class="lap-after">
+        <p class="rv">Lapidar é tirar o excesso até revelar o que já estava ali. É assim que trabalhamos: com tempo, técnica e atenção a cada detalhe, do primeiro corte ao acabamento.</p>
+        <p class="rv">A Navalha nasce em São Paulo como uma nova experiência em barbearia. Hora marcada, ambiente reservado e um resultado que acompanha você para além da cadeira.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVIÇOS ===================== -->
+  <section class="sec services claro" id="servicos">
+    <div class="wrap">
+      <header class="sec-h">
+        <p class="eyebrow rv">Serviços</p>
+        <h2 class="rv">Cada detalhe,<br>no seu tempo.</h2>
+      </header>
+      <div class="menu-grid">
+        <article class="menu-sig stone rv" id="menuSig"></article>
+        <div class="menu-col">
+          <p class="menu-cap rv">Também na cadeira</p>
+          <ul class="menu" id="menu"></ul>
+          <p class="menu-note rv">Toque em um serviço para reservar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RITUAL ===================== -->
+  <section class="sec ritual stone">
+    <div class="wrap ritual-grid">
+      <header class="sec-h ritual-h">
+        <p class="eyebrow rv">O ritual</p>
+        <h2 class="rv">Do bruto<br>ao lapidado.</h2>
+        <p class="ritual-lead rv">Quatro tempos, sem pressa. Cada etapa tem um porquê.</p>
+      </header>
+      <ol class="tl" id="ritualTl">
+        <span class="tl-line" aria-hidden="true"><i></i></span>
+        <li class="rv"><span class="tl-no">01</span><strong>Conversa</strong><p>Entendemos o que você procura antes da primeira tesoura.</p></li>
+        <li class="rv"><span class="tl-no">02</span><strong>Preparação</strong><p>Toalha quente e produtos escolhidos para o seu cabelo e a sua pele.</p></li>
+        <li class="rv"><span class="tl-no">03</span><strong>Lapidação</strong><p>Corte e barba no detalhe, com técnica e sem pressa.</p></li>
+        <li class="rv"><span class="tl-no">04</span><strong>Acabamento</strong><p>Finalização e orientação para manter o resultado em casa.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== EQUIPE ===================== -->
+  <section class="sec team claro alt" id="equipe">
+    <div class="wrap">
+      <header class="sec-h">
+        <p class="eyebrow rv">Equipe</p>
+        <h2 class="rv">Mãos que<br>lapidam.</h2>
+      </header>
+      <div class="team-grid" id="equipeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ESPAÇO ===================== -->
+  <section class="sec space">
+    <div class="wrap">
+      <header class="sec-h sec-h-row">
+        <div>
+          <p class="eyebrow rv">O espaço</p>
+          <h2 class="rv">Feito para<br>você ficar.</h2>
+        </div>
+        <a class="link-arrow rv" id="igLink" target="_blank" rel="noopener">@navalhabarbearia ↗</a>
+      </header>
+    </div>
+    <div class="gallery" id="galeria"></div>
+  </section>
+
+  <!-- ===================== INAUGURAÇÃO ===================== -->
+  <section class="sec event" id="inauguracao">
+    <div class="wrap">
+      <div class="event-card stone rv">
+        <p class="eyebrow">Inauguração</p>
+        <p class="event-date"><span>18</span><i aria-hidden="true"></i><span>12</span></p>
+        <p class="event-when">Sexta-feira, às 18h30</p>
+        <p class="event-txt">Venha conhecer a casa, a equipe e o novo jeito de cuidar de você.</p>
+        <div class="event-actions">
+          <a class="btn solid" id="evCal" target="_blank" rel="noopener">Salvar na agenda</a>
+          <a class="btn ghost" id="evMaps" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESERVA ===================== -->
+  <section class="sec book-sec claro alt" id="reservar">
+    <div class="wrap narrow">
+      <header class="sec-h center">
+        <p class="eyebrow">Reserva</p>
+        <h2>Reserve o<br>seu momento.</h2>
+      </header>
+
+      <div class="book">
+        <p class="demo" id="demoAviso" hidden>Modo demonstração: as reservas ficam só neste aparelho.</p>
+
+        <div class="flow" id="flow">
+          <header class="flow-h">
+            <button type="button" class="back" id="voltar" aria-label="Voltar" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div>
+              <p class="step-k"><span id="stepN">01</span> <i>/</i> 04</p>
+              <h3 class="step-t" id="stepT">Escolha o serviço</h3>
+            </div>
+            <ol class="facets" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+            <span class="flow-sombra" aria-hidden="true"></span>
+          </header>
+
+          <div class="chips" id="chips" aria-label="Sua escolha"></div>
+
+          <section class="step" data-step="1">
+            <div class="list" id="listServ" role="radiogroup" aria-label="Serviço"></div>
+          </section>
+          <section class="step" data-step="2" hidden>
+            <div class="list" id="listBarb" role="radiogroup" aria-label="Barbeiro"></div>
+          </section>
+          <section class="step" data-step="3" hidden>
+            <div id="picker"></div>
+          </section>
+          <section class="step" data-step="4" hidden>
+            <form id="formDados" class="form" novalidate>
+              <div class="field">
+                <input type="text" id="nome" placeholder=" " autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
+                <label for="nome">Nome</label>
+              </div>
+              <div class="field">
+                <input type="tel" id="whats" placeholder=" " autocomplete="tel" inputmode="numeric" enterkeyhint="done" required>
+                <label for="whats">WhatsApp</label>
+              </div>
+              <p class="note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 7-7 11-7-11 7-7Z"/><path d="M5 10h14"/></svg>
+                Você recebe a confirmação e um lembrete 24h e 1h antes, com opção de remarcar.
+              </p>
+              <p class="err" id="errDados" role="alert"></p>
+            </form>
+          </section>
+        </div>
+
+        <section class="done" id="done" hidden aria-live="polite">
+          <div class="ticket stone">
+            <div class="ticket-top">
+              <svg class="gem" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l10 12-20 22L4 20 14 8Z"/><path d="M4 20h40M14 8l10 34M34 8 24 42M14 8l-4 12M34 8l4 12M19 20l5-12 5 12"/></svg>
+              <p class="ticket-k">Reserva confirmada</p>
+              <h3 id="dTitulo">Até breve.</h3>
+            </div>
+            <dl class="ticket-dl">
+              <div><dt>Serviço</dt><dd id="dServ"></dd></div>
+              <div><dt>Barbeiro</dt><dd id="dBarb"></dd></div>
+              <div class="full"><dt>Quando</dt><dd id="dQuando"></dd></div>
+              <div><dt>Duração</dt><dd id="dDur"></dd></div>
+              <div><dt>Valor</dt><dd id="dValor"></dd></div>
+            </dl>
+            <div class="ticket-cut" aria-hidden="true"></div>
+            <a class="ticket-addr" id="dMaps" target="_blank" rel="noopener">
+              <span><b>Navalha Barbearia</b><span id="dEnd"></span></span>
+              <i>Como chegar ↗</i>
+            </a>
+            <p class="ticket-code">Código <b id="dCod"></b></p>
+          </div>
+          <div class="done-actions">
+            <button type="button" class="btn solid wide" id="addCal">Adicionar à agenda</button>
+            <div class="cal-opts" id="calOpts" hidden>
+              <a class="btn ghost" id="calGoogle" target="_blank" rel="noopener">Google Agenda</a>
+              <a class="btn ghost" id="calIcs">iPhone / Outlook</a>
+            </div>
+            <a class="btn ghost wide" id="dGerenciar">Remarcar ou cancelar</a>
+            <button type="button" class="link" id="novaReserva">Fazer outra reserva</button>
+          </div>
+        </section>
+      </div>
+      <p class="book-foot"><a href="reserva.html">Já reservou? Ver minha reserva →</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== VISITE ===================== -->
+  <section class="sec visit claro" id="visite">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow rv">Visite</p>
+        <h2 class="rv">Rua Exemplo, 100</h2>
+        <p class="visit-city rv" id="vCidade"></p>
+        <p class="visit-status rv" id="vStatus"></p>
+        <dl class="hours rv" id="horas"></dl>
+        <div class="visit-actions rv">
+          <a class="btn solid" id="vMaps" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn ghost" id="vWa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="map rv">
+        <div class="map-pin" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 8h20l10 12-20 22L4 20 14 8Z"/><path d="M4 20h40"/></svg><span><b>Navalha</b>Rua Exemplo, 100</span></div>
+        <iframe id="mapa" title="Mapa: Navalha Barbearia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer stone">
+  <div class="wrap footer-in">
+    <img src="assets/logo.svg" alt="" width="52" height="52" loading="lazy">
+    <p class="footer-mark">Navalha<small>Barbearia</small></p>
+    <p class="footer-slogan">A arte de lapidar a sua melhor versão.</p>
+    <nav class="footer-links" aria-label="Links">
+      <a id="fIg" target="_blank" rel="noopener">Instagram</a>
+      <a id="fWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="reserva.html">Minha reserva</a>
+      <a href="admin.html">Equipe</a>
+    </nav>
+    <p class="footer-sm">© <span id="ano"></span> Navalha Barbearia · São Paulo, SP</p>
+  </div>
+</footer>
+
+<!-- Barra fixa com resumo + continuar (aparece enquanto você está na reserva) -->
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="bar-sum" id="barSum"></div>
+    <button type="button" class="btn solid" id="prox">Continuar</button>
+  </div>
+</div>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.6 1.4 2 3 2.6.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.8 1.6-.6.4-1.6.6-3.3-.2-2-.9-3.4-2.9-3.9-3.7-.5-.8-.7-1.8-.5-2.5.1-.6.3-.9.6-1.2Z" class="fill"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/api.js?v=3"></script>
+<script src="js/picker.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/landing.js?v=13"></script>
+<script src="js/hero-bg.js?v=4"></script>
+<script src="js/marmore.js?v=1" defer></script>
+<script src="js/bruto.js?v=4"></script>
+</body>
+</html>

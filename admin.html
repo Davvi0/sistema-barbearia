@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel · Navalha Barbearia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E2621">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/navalha.css?v=3">
+<link rel="stylesheet" href="css/admin.css?v=7">
+</head>
+<body class="adm">
+
+<!-- ===================== LOGIN ===================== -->
+<section class="login stone" id="login" hidden>
+  <div class="login-card">
+    <img src="assets/logo.svg" alt="" width="64" height="64">
+    <p class="login-mark">Navalha<small>Área da equipe</small></p>
+    <form id="formLogin" class="form" novalidate>
+      <div class="field">
+        <input type="email" id="lEmail" placeholder=" " autocomplete="username" inputmode="email" required>
+        <label for="lEmail">E-mail</label>
+      </div>
+      <div class="field">
+        <input type="password" id="lSenha" placeholder=" " autocomplete="current-password" required>
+        <label for="lSenha">Senha</label>
+      </div>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn solid wide" type="submit" id="lBtn">Entrar</button>
+    </form>
+    <div class="login-demo" id="loginDemo" hidden>
+      <p>O banco de dados ainda não está configurado.</p>
+      <button type="button" class="btn ghost wide" id="lDemo">Abrir demonstração</button>
+      <button type="button" class="link" id="lDemoBarb">Ver como barbeiro</button>
+    </div>
+    <a class="login-back" href="index.html">← Voltar ao site</a>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div class="app" id="app" hidden>
+  <aside class="side" aria-label="Menu">
+    <a class="side-brand" href="index.html" title="Ver site">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span>Navalha</span>
+    </a>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-page="agenda" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span>Agenda</span>
+      </button>
+      <button type="button" data-page="resumo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Resumo</span>
+      </button>
+      <button type="button" data-page="clientes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>
+        <span>Clientes</span>
+      </button>
+      <button type="button" data-page="ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+    <div class="side-foot">
+      <p class="side-user" id="usuario"></p>
+      <button type="button" class="link" id="sair" data-sair>Sair</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <p class="demo-bar" id="demoBar" hidden>Demonstração · dados fictícios salvos só neste navegador. <button type="button" id="resetDemo">Recomeçar</button></p>
+
+    <!-- ========== AGENDA ========== -->
+    <section class="page" data-page="agenda">
+      <header class="ph">
+        <div class="ph-t">
+          <p class="ph-k" id="agTituloK">Agenda</p>
+          <h1 id="agTitulo">Hoje</h1>
+        </div>
+        <button type="button" class="icon-btn ph-mob" id="btnBloqM" aria-label="Bloquear horário">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg>
+        </button>
+        <div class="ph-actions">
+          <button type="button" class="btn ghost sm" id="btnBloq">Bloquear</button>
+          <button type="button" class="btn solid sm" id="btnNovo">Novo agendamento</button>
+        </div>
+      </header>
+
+      <div class="ag-sticky">
+      <div class="daybar">
+        <button type="button" class="icon-btn" id="diaAnt" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="week" id="semana" role="tablist" aria-label="Dias da semana"></div>
+        <button type="button" class="icon-btn" id="diaProx" aria-label="Próxima semana"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <div class="ag-tools">
+        <div class="ag-stats" id="agStats"></div>
+        <div class="ag-row">
+          <div class="seg scroll" id="filtroBarb" role="group" aria-label="Barbeiro"></div>
+          <div class="vista" id="vista" role="group" aria-label="Visualização">
+            <button type="button" data-v="lista" aria-label="Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></button>
+            <button type="button" data-v="grade" aria-label="Grade por barbeiro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M9.5 4v16M15 4v16"/></svg></button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="ag-lista" id="agLista" hidden></div>
+
+      <div class="timeline-wrap">
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <button type="button" class="fab" id="fab" aria-label="Novo agendamento">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </section>
+
+    <!-- ========== RESUMO ========== -->
+    <section class="page" data-page="resumo" hidden>
+      <header class="ph">
+        <div class="ph-t"><p class="ph-k">Resumo</p><h1 id="rsTitulo">Este mês</h1></div>
+        <button type="button" class="btn ghost sm ph-sair" data-sair>Sair</button>
+      </header>
+      <div class="seg wide scroll" id="periodo" role="group" aria-label="Período">
+        <button type="button" data-p="hoje">Hoje</button>
+        <button type="button" data-p="7">7 dias</button>
+        <button type="button" data-p="mes" aria-pressed="true">Este mês</button>
+        <button type="button" data-p="mesAnt">Mês passado</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel">
+        <h2>Faturamento por dia</h2>
+        <div class="chart" id="graf" role="img"></div>
+      </div>
+      <div class="panel" id="painelCom">
+        <div class="panel-h"><h2 id="comTit">Comissões</h2></div>
+        <p class="hint" id="comHint">Sobre os atendimentos realizados no período. Faltas e cancelamentos não entram.</p>
+        <div class="com" id="comissoes"></div>
+      </div>
+      <div class="two">
+        <div class="panel" id="painelBarb"><h2>Por barbeiro</h2><div class="bars" id="porBarb"></div></div>
+        <div class="panel"><h2>Por serviço</h2><div class="bars" id="porServ"></div></div>
+      </div>
+    </section>
+
+    <!-- ========== CLIENTES ========== -->
+    <section class="page" data-page="clientes" hidden>
+      <header class="ph">
+        <div class="ph-t"><p class="ph-k">Clientes</p><h1 id="clTitulo">Clientes</h1></div>
+      </header>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input type="search" id="busca" placeholder="Buscar por nome ou WhatsApp" autocomplete="off">
+      </div>
+      <div class="seg scroll" id="filtroCli" role="group" aria-label="Filtro">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="sumidos">Sumidos há 30+ dias</button>
+        <button type="button" data-f="frequentes">Frequentes</button>
+        <button type="button" data-f="novos">Primeira visita</button>
+      </div>
+      <p class="hint" id="clHint"></p>
+      <ul class="clients" id="listaCli"></ul>
+    </section>
+
+    <!-- ========== AJUSTES ========== -->
+    <section class="page" data-page="ajustes" hidden>
+      <header class="ph">
+        <div class="ph-t"><p class="ph-k">Ajustes</p><h1>Casa e serviços</h1></div>
+        <button type="button" class="btn ghost sm" data-sair>Sair</button>
+      </header>
+
+      <div class="panel">
+        <div class="panel-h"><h2>Serviços e preços</h2><button type="button" class="link-btn" id="addServ">+ Serviço</button></div>
+        <p class="hint">Mudar o preço vale para as próximas reservas. As já feitas mantêm o valor combinado.</p>
+        <div class="cfg-list" id="cfgServ"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>Barbeiros</h2><button type="button" class="link-btn" id="addBarb">+ Barbeiro</button></div>
+        <div class="cfg-list" id="cfgBarb"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Funcionamento</h2>
+        <div class="cfg-hours" id="cfgExp"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>Feriados e dias especiais</h2><button type="button" class="link-btn" id="addEsp">+ Data</button></div>
+        <div class="cfg-list" id="cfgEsp"></div>
+      </div>
+
+      <div class="savebar" id="saveBar" hidden>
+        <span>Alterações não salvas</span>
+        <button type="button" class="btn ghost sm" id="descartar">Descartar</button>
+        <button type="button" class="btn solid sm" id="salvar">Salvar</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===================== SHEET (detalhes e formulários) ===================== -->
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <header class="sheet-h">
+    <h2 id="sheetT"></h2>
+    <button type="button" class="icon-btn" id="sheetX" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="sheet-b" id="sheetB"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/api.js?v=6"></script>
+<script src="js/admin-api.js?v=6"></script>
+<script src="js/admin.js?v=7"></script>
+</body>
+</html>
